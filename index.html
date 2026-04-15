@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wesley Portfólio Tattoo</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+  background: radial-gradient(circle at top, #1a0026, #000);
+  color: #fff;
+}
+
+/* HEADER */
+header {
+  padding: 20px;
+  text-align: center;
+  font-size: 28px;
+  color: #ff4d6d;
+  text-shadow: 0 0 10px #ff0000;
+}
+
+/* NAV */
+nav {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  padding: 10px;
+}
+
+nav a {
+  color: #ccc;
+  text-decoration: none;
+}
+
+/* BANNER */
+.banner {
+  padding: 40px 20px;
+  background: linear-gradient(135deg, #2b0000, #000000, #3b0000);
+  text-align: center;
+}
+
+.banner h1 {
+  font-size: 28px;
+  color: #ffb3c1;
+  text-shadow: 0 0 20px #ff0000;
+  margin-bottom: 20px;
+}
+
+/* CARD BANNER */
+.banner-box {
+  width: 280px;
+  margin: auto;
+  background: rgba(0,0,0,0.6);
+  border: 1px solid #ff0033;
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: 0 0 20px #ff0033;
+}
+
+.banner-box img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+}
+
+.banner-box p {
+  padding: 10px;
+  font-size: 14px;
+  background: rgba(255,0,0,0.15);
+}
+
+/* GAME */
+.game-container {
+  text-align: center;
+  padding: 40px 20px;
+}
+
+.game-info {
+  max-width: 500px;
+  margin: 0 auto 20px;
+  background: rgba(255, 0, 0, 0.08);
+  border: 1px solid #ff0033;
+  border-radius: 10px;
+  padding: 15px;
+  font-size: 14px;
+}
+
+canvas {
+  background: #111;
+  border-radius: 10px;
+  box-shadow: 0 0 15px #ff0033;
+}
+
+button {
+  margin-top: 10px;
+  padding: 10px 15px;
+  background: #ff0033;
+  border: none;
+  color: white;
+  border-radius: 8px;
+  cursor: pointer;
+  display: none;
+}
+
+/* GALERIA */
+.container {
+  padding: 40px 20px;
+  text-align: center;
+}
+
+.galeria {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 20px;
+}
+
+.foto img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+/* WHATSAPP */
+.whatsapp {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background: #25d366;
+  padding: 15px;
+  border-radius: 50%;
+  text-decoration: none;
+  color: white;
+  font-size: 20px;
+  box-shadow: 0 0 15px #25d366;
+}
+
+/* SOM */
+#soundBtn {
+  position: fixed;
+  bottom: 80px;
+  right: 20px;
+  background: #ff0033;
+  color: white;
+  padding: 12px;
+  border-radius: 50%;
+  cursor: pointer;
+  box-shadow: 0 0 15px #ff0000;
+}
+</style>
+
+</head>
+<body>
+
+<header>
+Wesley Portfólio Tattoo
+</header>
+
+<nav>
+<a href="#">Início</a>
+<a href="#">Trabalhos</a>
+<a href="#">Contato</a>
+</nav>
+
+<!-- BANNER -->
+<div class="banner">
+
+  <h1>A arte que eleva sua autoestima</h1>
+
+  <div class="banner-box">
+    <img src="imageminicio.jpeg">
+    <p>Máquina e tinta — essência da tatuagem</p>
+  </div>
+
+</div>
+
+<!-- GAME -->
+<div class="game-container">
+
+<h2>Jogue e ganhe 10% OFF</h2>
+
+<div class="game-info">
+Faça 100 pontos e ganhe desconto<br>
+Poste print marcando @wesley_tatooart
+</div>
+
+<canvas id="game" width="300" height="150"></canvas>
+
+<div id="resultado"></div>
+<button id="restartBtn">Jogar novamente</button>
+
+</div>
+
+<!-- GALERIA -->
+<div class="container">
+<h2>Meus Trabalhos</h2>
+
+<div class="galeria">
+<div class="foto"><img src="imagem1.jpeg"></div>
+<div class="foto"><img src="imagem2.jpeg"></div>
+<div class="foto"><img src="imagem3.jpeg"></div>
+<div class="foto"><img src="imagem4.jpeg"></div>
+</div>
+
+</div>
+
+<!-- WHATSAPP -->
+<a class="whatsapp" href="https://wa.me/5515996349950">💬</a>
+
+<!-- SOM -->
+<div id="soundBtn">🔊</div>
+
+<audio id="musica" loop>
+  <source src="musiquinha.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+
+/* ================= GAME ================= */
+
+const canvas = document.getElementById("game");
+const ctx = canvas.getContext("2d");
+
+const btn = document.getElementById("restartBtn");
+const resultado = document.getElementById("resultado");
+
+let player, obstacle, gravity, score, gameOver;
+
+function startGame() {
+  player = { x: 30, y: 100, w: 20, h: 20, dy: 0 };
+  obstacle = { x: 300, y: 110, w: 20, h: 20 };
+  gravity = 0.6;
+  score = 0;
+  gameOver = false;
+
+  resultado.innerHTML = "";
+  btn.style.display = "none";
+
+  loop();
+}
+
+function jump() {
+  if (player.y >= 100) player.dy = -10;
+}
+
+document.addEventListener("keydown", jump);
+canvas.addEventListener("touchstart", jump);
+
+function loop() {
+  if (gameOver) return;
+
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+  player.y += player.dy;
+  player.dy += gravity;
+
+  if (player.y > 100) {
+    player.y = 100;
+    player.dy = 0;
+  }
+
+  ctx.fillStyle = "#ff0033";
+  ctx.fillRect(player.x, player.y, player.w, player.h);
+
+  obstacle.x -= 4;
+
+  if (obstacle.x < -20) {
+    obstacle.x = 300;
+    score++;
+  }
+
+  ctx.fillStyle = "#fff";
+  ctx.fillRect(obstacle.x, obstacle.y, obstacle.w, obstacle.h);
+
+  if (
+    player.x < obstacle.x + obstacle.w &&
+    player.x + player.w > obstacle.x &&
+    player.y < obstacle.y + obstacle.h &&
+    player.y + player.h > obstacle.y
+  ) {
+    gameOver = true;
+    resultado.innerHTML = "Você perdeu! Pontos: " + score;
+    btn.style.display = "inline-block";
+    return;
+  }
+
+  ctx.fillStyle = "#fff";
+  ctx.font = "14px Arial";
+  ctx.fillText("Score: " + score, 10, 20);
+
+  if (score >= 100) {
+    gameOver = true;
+    resultado.innerHTML =
+      "PARABÉNS! 10% OFF conquistado!<br>Poste o print marcando @wesley_tatooart";
+    btn.style.display = "inline-block";
+    return;
+  }
+
+  requestAnimationFrame(loop);
+}
+
+btn.onclick = startGame;
+startGame();
+
+/* ================= SOM ================= */
+
+const musica = document.getElementById("musica");
+const soundBtn = document.getElementById("soundBtn");
+
+let tocando = false;
+
+// autoplay controlado
+document.addEventListener("click", () => {
+  musica.play().then(() => {
+    tocando = true;
+  }).catch(()=>{});
+}, { once: true });
+
+soundBtn.addEventListener("click", () => {
+  if (tocando) {
+    musica.pause();
+    soundBtn.innerText = "🔇";
+  } else {
+    musica.play();
+    soundBtn.innerText = "🔊";
+  }
+  tocando = !tocando;
+});
+
+</script>
+
+</body>
+</html>
